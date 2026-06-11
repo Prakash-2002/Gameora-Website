@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - Gameora</title>
+  <meta name="description" content="Read Gameora's Privacy Policy to understand how we handle your display name, game statistics, local storage, and transient voice communications.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- --- HEADER / NAVIGATION --- -->
+  <header id="main-header" class="scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="logo" id="header-logo">
+        <img src="gameora_icon.png" alt="Gameora Logo" class="logo-img">
+        <span class="gradient-text">Gameora</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="index.html" id="nav-home">Home</a></li>
+          <li><a href="index.html#games" id="nav-games">Games</a></li>
+          <li><a href="index.html#features" id="nav-features">Features</a></li>
+          <li><a href="privacy.html" class="active" id="nav-privacy">Privacy Policy</a></li>
+          <li><a href="terms.html" id="nav-terms">Terms & Conditions</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-btn" id="nav-download-btn">Get App</button>
+
+      <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- --- LEGAL HERO --- -->
+  <section class="legal-hero">
+    <div class="container">
+      <h1 class="gradient-text">Privacy Policy</h1>
+      <p class="last-updated" id="privacy-last-updated">Last Updated: June 11, 2026</p>
+    </div>
+  </section>
+
+  <!-- --- LEGAL LAYOUT --- -->
+  <div class="container legal-layout">
+    
+    <!-- Sidebar Navigation Table of Contents -->
+    <aside class="legal-sidebar">
+      <span class="legal-nav-title">Sections</span>
+      <ul class="legal-nav-list" id="legal-sidebar-menu">
+        <li class="legal-nav-item active"><a href="#introduction">1. Introduction</a></li>
+        <li class="legal-nav-item"><a href="#information-collect">2. Information We Collect</a></li>
+        <li class="legal-nav-item"><a href="#voice-processing">3. Live Voice Processing</a></li>
+        <li class="legal-nav-item"><a href="#how-we-use">4. How We Use Data</a></li>
+        <li class="legal-nav-item"><a href="#data-sharing">5. Sharing & Disclosure</a></li>
+        <li class="legal-nav-item"><a href="#local-storage">6. Device Storage & Cookies</a></li>
+        <li class="legal-nav-item"><a href="#children-privacy">7. Children's Privacy</a></li>
+        <li class="legal-nav-item"><a href="#contact-us">8. Contact Us</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="legal-content">
+      
+      <section id="introduction" class="legal-section">
+        <h2>Introduction</h2>
+        <p>Welcome to <strong>Gameora</strong>. We are committed to protecting your privacy and ensuring you have a secure, enjoyable gaming experience. This Privacy Policy describes how Gameora collects, uses, processes, and protects your information when you use our mobile application and related multiplayer services.</p>
+        <p>By downloading, installing, or using Gameora, you consent to the collection and use of your information in accordance with this policy. If you do not agree with any terms in this policy, please do not use the app or services.</p>
+      </section>
+
+      <section id="information-collect" class="legal-section">
+        <h2>Information We Collect</h2>
+        <p>In order to provide real-time matches and social capabilities, we collect certain details, either automatically or when you interact with our platform:</p>
+        <ul>
+          <li><strong>Profile Nicknames:</strong> To play online, you provide a display name or nickname. This name is visible to other players in multiplayer lobbies and match tables. We do not require real names or official identification.</li>
+          <li><strong>Gameplay Statistics:</strong> We record active statistics such as games played, match outcomes (wins/losses/draws), chess moves, card game bidding, scores, and disconnection events to manage leaderboards and matching.</li>
+          <li><strong>Technical Metadata:</strong> When connecting to our matchmaking servers, we automatically log your IP address, device type, operating system version, connection latency, and performance/crash logs.</li>
+        </ul>
+      </section>
+
+      <section id="voice-processing" class="legal-section">
+        <h2>Live Voice Processing & Mic Access</h2>
+        <div class="legal-callout">
+          <h4>Transient WebRTC Communication</h4>
+          <p>Gameora provides voice chat rooms during matches using <strong>LiveKit WebRTC</strong>. While the app requests microphone permission to enable this feature, your voice data is processed dynamically and is <strong>never recorded, stored, or logged</strong> on our servers or by our providers.</p>
+        </div>
+        <p>Your audio communication travels directly to match participants over encrypted connections. If you choose not to grant microphone permissions, you can still participate fully in all games, but the voice communications interface will be disabled.</p>
+      </section>
+
+      <section id="how-we-use" class="legal-section">
+        <h2>How We Use Your Data</h2>
+        <p>We process the collected information for the following core operations:</p>
+        <ol>
+          <li><strong>Matchmaking & Lobbies:</strong> Connecting you with available players using socket connections (Socket.io) based on game type and connectivity.</li>
+          <li><strong>Leaderboards & Profiles:</strong> Maintaining match histories and display names so players can track their game records over time.</li>
+          <li><strong>App Performance:</strong> Identifying and resolving bugs, server lag, or client-side crashes using telemetry and analytics.</li>
+        </ol>
+      </section>
+
+      <section id="data-sharing" class="legal-section">
+        <h2>Data Sharing & Disclosure</h2>
+        <p>We value your privacy and do not sell your personal data. We only share information with third parties in the following limited circumstances:</p>
+        <ul>
+          <li><strong>Infrastructure Providers:</strong> We work with hosting, matchmaking, and voice service providers (like socket hosts or LiveKit clouds) to maintain real-time servers under strict confidentiality clauses.</li>
+          <li><strong>Legal Requirements:</strong> We may disclose information if required to do so by law, or in good faith belief that such action is necessary to comply with legal processes.</li>
+        </ul>
+      </section>
+
+      <section id="local-storage" class="legal-section">
+        <h2>Device Storage & AsyncStorage</h2>
+        <p>Gameora uses the device's native local storage (via <strong>AsyncStorage</strong>) to store settings and preferences locally. This include:</p>
+        <ul>
+          <li>Your preferred display name and avatar configurations.</li>
+          <li>Volume levels and voice chat defaults (muted/unmuted).</li>
+          <li>Game setting preferences (e.g., Chess board themes, sound effects).</li>
+        </ul>
+        <p>This data remains locally on your device and can be cleared at any time by wiping the app's cache or uninstalling the application.</p>
+      </section>
+
+      <section id="children-privacy" class="legal-section">
+        <h2>Children's Privacy</h2>
+        <p>Gameora is not intended for use by children under the age of 13. We do not knowingly collect personal identifiable information from children under 13. If we discover that a child under 13 has provided us with display names or profile information, we will delete this information immediately from our servers.</p>
+      </section>
+
+      <section id="contact-us" class="legal-section">
+        <h2>Contact Us</h2>
+        <p>If you have any questions, concerns, or requests regarding this Privacy Policy, please contact our support team:</p>
+        <p><strong>Email:</strong> support@gameora.example.com<br>
+        <strong>Legal Address:</strong> Gameora Labs, Inc., Bangalore, India</p>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- --- FOOTER --- -->
+  <footer id="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <a href="index.html" class="logo">
+            <img src="gameora_icon.png" alt="Gameora Logo" class="logo-img">
+            <span class="gradient-text">Gameora</span>
+          </a>
+          <p class="footer-desc">Gameora is a modern real-time multiplayer gaming hub, offering voice communication and classic board game matches across devices.</p>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#games">Games</a></li>
+            <li><a href="index.html#features">Features</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Legal Links</h4>
+          <ul class="footer-links">
+            <li><a href="privacy.html" id="footer-privacy-link">Privacy Policy</a></li>
+            <li><a href="terms.html" id="footer-terms-link">Terms & Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copyright" id="footer-copyright-notice">&copy; 2026 Gameora. All rights reserved.</span>
+        <div class="footer-socials">
+          <a href="#" class="social-icon" aria-label="Follow us on Twitter">𝕏</a>
+          <a href="#" class="social-icon" aria-label="Follow us on Discord">🎮</a>
+          <a href="#" class="social-icon" aria-label="Follow us on GitHub">🐙</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

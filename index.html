@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gameora - Ultimate Multiplayer Board Games & Voice Hub</title>
+  <meta name="description" content="Experience real-time chess, ludo, card games, sudoku and tic-tac-toe with live voice chat. Connect with friends and challenge opponents globally on Gameora.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- --- HEADER / NAVIGATION --- -->
+  <header id="main-header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo" id="header-logo">
+        <img src="gameora_icon.png" alt="Gameora Logo" class="logo-img">
+        <span class="gradient-text">Gameora</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="index.html" class="active" id="nav-home">Home</a></li>
+          <li><a href="#games" id="nav-games">Games</a></li>
+          <li><a href="#features" id="nav-features">Features</a></li>
+          <li><a href="privacy.html" id="nav-privacy">Privacy Policy</a></li>
+          <li><a href="terms.html" id="nav-terms">Terms & Conditions</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-btn" id="nav-download-btn">Get App</button>
+
+      <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- --- HERO SECTION --- -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-glow-1"></div>
+      <div class="hero-glow-2"></div>
+      <canvas id="plexus-canvas"></canvas>
+      <div class="grid-3d-plane"></div>
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-content reveal">
+        <div class="badge" id="hero-badge">
+          <span></span> Multiplayer Hub Live
+        </div>
+        <h1>Play Classic Games <br><span class="gradient-text">With Live Voice Chat</span></h1>
+        <p>Gameora brings Ludo, Chess, Card Game 28, and more to your fingertips. Join lobbies instantly, talk with friends in real-time, and compete in standard matches powered by advanced real-time networking.</p>
+        <div class="hero-actions">
+          <a href="#games" class="btn btn-primary" id="hero-cta-primary">Explore Games</a>
+          <a href="#features" class="btn btn-secondary" id="hero-cta-secondary">See Features</a>
+        </div>
+      </div>
+      
+      <div class="hero-visual reveal" style="transition-delay: 0.2s;">
+        <div class="visual-backdrop"></div>
+        
+        <!-- Floating 3D Elements -->
+        <div class="floating-3d-element card-spade">♠</div>
+        <div class="floating-3d-element game-die">🎲</div>
+        <div class="floating-3d-element chess-piece">♟</div>
+        
+        <!-- Mockup of the Match Lobby UI in the App -->
+        <div class="mockup-card tilt-3d" id="app-lobby-mockup">
+          <div class="mockup-header">
+            <span class="mockup-status">Lobby Active</span>
+            <span class="player-ping">● 24ms</span>
+          </div>
+          <div>
+            <h3 class="mockup-title">Card Game 28</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Match ID: 28-GAMEORA-789</p>
+          </div>
+          
+          <div class="mockup-players">
+            <div class="mockup-player">
+              <div class="player-info">
+                <div class="player-avatar">JD</div>
+                <div>
+                  <span class="player-name">John Doe</span>
+                  <p style="font-size: 11px; color: var(--accent-cyan);">Host</p>
+                </div>
+              </div>
+              <div class="voice-status">
+                <div class="voice-wave"></div>
+                <div class="voice-wave"></div>
+                <div class="voice-wave"></div>
+              </div>
+            </div>
+
+            <div class="mockup-player">
+              <div class="player-info">
+                <div class="player-avatar p2">AS</div>
+                <div>
+                  <span class="player-name">Alice Smith</span>
+                  <p style="font-size: 11px; color: var(--text-muted);">Ready</p>
+                </div>
+              </div>
+              <div class="voice-status">
+                <div class="voice-wave" style="animation-duration: 0.8s;"></div>
+                <div class="voice-wave" style="animation-duration: 0.6s;"></div>
+                <div class="voice-wave" style="animation-duration: 1s;"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mockup-action" id="mockup-match-btn">
+            Starting Match (5s)
+          </div>
+        </div>
+
+        <!-- Deal Simulation Overlay (Hidden initially, slides in 3D when matching is active) -->
+        <div class="deal-simulation-overlay" id="deal-sim-overlay">
+          <div class="deal-sim-header">
+            <span class="gradient-text" style="font-weight: 700;">Card Game 28 Dealt</span>
+            <button class="close-sim-btn" id="close-deal-btn">✕</button>
+          </div>
+          <div class="deal-board">
+            <div class="dealt-card card-1" data-suit="hearts">
+              <span class="card-corner top-left">J<br>♥</span>
+              <span class="card-center">♥</span>
+              <span class="card-corner bottom-right">J<br>♥</span>
+            </div>
+            <div class="dealt-card card-2" data-suit="clubs">
+              <span class="card-corner top-left">9<br>♣</span>
+              <span class="card-center">♣</span>
+              <span class="card-corner bottom-right">9<br>♣</span>
+            </div>
+            <div class="dealt-card card-3" data-suit="diamonds">
+              <span class="card-corner top-left">A<br>♦</span>
+              <span class="card-center">♦</span>
+              <span class="card-corner bottom-right">A<br>♦</span>
+            </div>
+            <div class="dealt-card card-4" data-suit="spades">
+              <span class="card-corner top-left">10<br>♠</span>
+              <span class="card-center">♠</span>
+              <span class="card-corner bottom-right">10<br>♠</span>
+            </div>
+          </div>
+          <div class="sim-actions">
+            <span class="deal-status-text" id="deal-status-text">Your Turn to Bid...</span>
+            <div class="bid-buttons">
+              <button class="btn btn-primary bid-btn" data-bid="14">Bid 14</button>
+              <button class="btn btn-secondary bid-btn" data-bid="pass">Pass</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Glowing Divider -->
+    <div class="divider-glowing">
+      <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0 30L1440 10L1440 60L0 60Z" fill="var(--bg-secondary)"/>
+        <path d="M0 30L1440 10" stroke="url(#divider-grad)" stroke-width="2"/>
+        <defs>
+          <linearGradient id="divider-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="var(--accent-purple)"/>
+            <stop offset="50%" stop-color="var(--accent-pink)"/>
+            <stop offset="100%" stop-color="var(--accent-cyan)"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </section>
+
+  <!-- --- GAMES SECTION --- -->
+  <section class="section-spacing games-showcase" id="games">
+    <div class="container">
+      <div class="section-title-wrapper reveal">
+        <h2 class="section-title">Classic Games Reimagined</h2>
+        <p class="section-subtitle">Play your favorite traditional board and card games built with clean layouts, offline states, and modern multiplayer matchmaking.</p>
+      </div>
+
+      <div class="games-grid">
+        <!-- Card Game 28 -->
+        <div class="game-card-wrapper reveal" style="transition-delay: 0.1s;">
+          <div class="game-card-inner tilt-3d">
+            <div class="game-card-front">
+              <div class="game-icon">🃏</div>
+              <h3>Card Game 28</h3>
+              <p style="font-size: 14px; color: var(--text-secondary);">Classic bidding card game played in teams, using custom calculations.</p>
+              <span class="flip-hint">Hover to check lobbies</span>
+            </div>
+            <div class="game-card-back">
+              <h4>Lobby Status</h4>
+              <div class="stat-row"><span>Active Tables:</span> <span>142</span></div>
+              <div class="stat-row"><span>Players Online:</span> <span>860</span></div>
+              <div class="stat-row"><span>Avg Match Time:</span> <span>15m</span></div>
+              <button class="btn btn-primary game-play-btn">Launch Table</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chess -->
+        <div class="game-card-wrapper reveal" style="transition-delay: 0.2s;">
+          <div class="game-card-inner tilt-3d">
+            <div class="game-card-front">
+              <div class="game-icon">♟️</div>
+              <h3>Chess</h3>
+              <p style="font-size: 14px; color: var(--text-secondary);">Real-time multiplayer chess with built-in rule validation and timers.</p>
+              <span class="flip-hint">Hover to check lobbies</span>
+            </div>
+            <div class="game-card-back">
+              <h4>Lobby Status</h4>
+              <div class="stat-row"><span>Active Tables:</span> <span>210</span></div>
+              <div class="stat-row"><span>Players Online:</span> <span>1,450</span></div>
+              <div class="stat-row"><span>Leaderboard:</span> <span>Elo-based</span></div>
+              <button class="btn btn-primary game-play-btn">Join Match</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ludo -->
+        <div class="game-card-wrapper reveal" style="transition-delay: 0.3s;">
+          <div class="game-card-inner tilt-3d">
+            <div class="game-card-front">
+              <div class="game-icon">🎲</div>
+              <h3>Ludo</h3>
+              <p style="font-size: 14px; color: var(--text-secondary);">Classic board game with 2-4 player matchmaking and smooth token rolling.</p>
+              <span class="flip-hint">Hover to check lobbies</span>
+            </div>
+            <div class="game-card-back">
+              <h4>Lobby Status</h4>
+              <div class="stat-row"><span>Active Tables:</span> <span>94</span></div>
+              <div class="stat-row"><span>Players Online:</span> <span>410</span></div>
+              <div class="stat-row"><span>Mode:</span> <span>2 - 4 Players</span></div>
+              <button class="btn btn-primary game-play-btn">Find Room</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sudoku -->
+        <div class="game-card-wrapper reveal" style="transition-delay: 0.4s;">
+          <div class="game-card-inner tilt-3d">
+            <div class="game-card-front">
+              <div class="game-icon">🔢</div>
+              <h3>Sudoku</h3>
+              <p style="font-size: 14px; color: var(--text-secondary);">Test your math logic solo or challenge friends in high-speed score battles.</p>
+              <span class="flip-hint">Hover to check lobbies</span>
+            </div>
+            <div class="game-card-back">
+              <h4>Lobby Status</h4>
+              <div class="stat-row"><span>Solo Solvers:</span> <span>320</span></div>
+              <div class="stat-row"><span>Score Battles:</span> <span>45 Live</span></div>
+              <div class="stat-row"><span>Difficulty:</span> <span>Easy - Expert</span></div>
+              <button class="btn btn-primary game-play-btn">Start Solve</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tic-Tac-Toe -->
+        <div class="game-card-wrapper reveal" style="transition-delay: 0.5s;">
+          <div class="game-card-inner tilt-3d">
+            <div class="game-card-front">
+              <div class="game-icon">❌</div>
+              <h3>Tic-Tac-Toe</h3>
+              <p style="font-size: 14px; color: var(--text-secondary);">Fast-paced tactical grid matches to quick-play anytime, anywhere.</p>
+              <span class="flip-hint">Hover to check lobbies</span>
+            </div>
+            <div class="game-card-back">
+              <h4>Lobby Status</h4>
+              <div class="stat-row"><span>Active Tables:</span> <span>64</span></div>
+              <div class="stat-row"><span>Players Online:</span> <span>180</span></div>
+              <div class="stat-row"><span>Lobby Mode:</span> <span>Blitz (30s)</span></div>
+              <button class="btn btn-primary game-play-btn">Quick Play</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Glowing Divider -->
+    <div class="divider-glowing inverse">
+      <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0 10L1440 30L1440 60L0 60Z" fill="var(--bg-primary)"/>
+        <path d="M0 10L1440 30" stroke="url(#divider-grad-2)" stroke-width="2"/>
+        <defs>
+          <linearGradient id="divider-grad-2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="var(--accent-cyan)"/>
+            <stop offset="50%" stop-color="var(--accent-pink)"/>
+            <stop offset="100%" stop-color="var(--accent-purple)"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </section>
+
+  <!-- --- FEATURES SECTION --- -->
+  <section class="section-spacing" id="features">
+    <div class="container">
+      <div class="section-title-wrapper reveal">
+        <h2 class="section-title">Built For Seamless Interaction</h2>
+        <p class="section-subtitle">Under the hood, Gameora relies on high-speed real-time technologies to bring you smooth gameplay and stable voice communication.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card tilt-3d reveal" style="transition-delay: 0.1s;">
+          <div class="feature-icon-box">🎙️</div>
+          <h3>Live voice channels</h3>
+          <p>Powered by LiveKit WebRTC technologies, enjoy crystal clear audio calls during matches with ultra-low latency and dynamic noise cancellation.</p>
+        </div>
+
+        <div class="feature-card tilt-3d reveal" style="transition-delay: 0.2s;">
+          <div class="feature-icon-box">⚡</div>
+          <h3>Instant matchmaking</h3>
+          <p>Our WebSocket architecture paired with Socket.io matchmaking handles player pools, ensuring you join active card or board game rooms in seconds.</p>
+        </div>
+
+        <div class="feature-card tilt-3d reveal" style="transition-delay: 0.3s;">
+          <div class="feature-icon-box">💾</div>
+          <h3>Local session saves</h3>
+          <p>Using React Native AsyncStorage, Gameora keeps track of your user statistics, current local settings, and matchmaking configurations securely.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- FOOTER --- -->
+  <footer id="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <a href="index.html" class="logo">
+            <img src="gameora_icon.png" alt="Gameora Logo" class="logo-img">
+            <span class="gradient-text">Gameora</span>
+          </a>
+          <p class="footer-desc">Gameora is a modern real-time multiplayer gaming hub, offering voice communication and classic board game matches across devices.</p>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#games">Games</a></li>
+            <li><a href="index.html#features">Features</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Legal Links</h4>
+          <ul class="footer-links">
+            <li><a href="privacy.html" id="footer-privacy-link">Privacy Policy</a></li>
+            <li><a href="terms.html" id="footer-terms-link">Terms & Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copyright" id="footer-copyright-notice">&copy; 2026 Gameora. All rights reserved.</span>
+        <div class="footer-socials">
+          <a href="#" class="social-icon" aria-label="Follow us on Twitter">𝕏</a>
+          <a href="#" class="social-icon" aria-label="Follow us on Discord">🎮</a>
+          <a href="#" class="social-icon" aria-label="Follow us on GitHub">🐙</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
